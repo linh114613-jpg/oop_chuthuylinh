@@ -200,7 +200,8 @@ hoa_don::hoa_don() {
     suc_chua = 5;
     so_luong_hang = 0;
     ds_hang = new mat_hang * [suc_chua];
-    for (int i = 0; i < suc_chua; ++i) ds_hang[i] = nullptr;
+    for (int i = 0; i < suc_chua; ++i) 
+		ds_hang[i] = NULL;
     phan_tram_gtgt = 0.0;
     hinh_thuc_thanh_toan = "Tien mat";
     tien_bang_chu = "";
@@ -227,11 +228,11 @@ hoa_don::hoa_don(const hoa_don& khac) {
 
     ds_hang = new mat_hang * [suc_chua];
     for (int i = 0; i < suc_chua; ++i) {
-        if (i < so_luong_hang && khac.ds_hang[i] != nullptr) {
+        if (i < so_luong_hang && khac.ds_hang[i] != NULL) {
             ds_hang[i] = new mat_hang(*(khac.ds_hang[i]));
         }
         else {
-            ds_hang[i] = nullptr;
+            ds_hang[i] = NULL;
         }
     }
 }
@@ -254,11 +255,11 @@ hoa_don& hoa_don::operator=(const hoa_don& khac) {
 
     ds_hang = new mat_hang * [suc_chua];
     for (int i = 0; i < suc_chua; ++i) {
-        if (i < so_luong_hang && khac.ds_hang[i] != nullptr) {
+        if (i < so_luong_hang && khac.ds_hang[i] != NULL) {
             ds_hang[i] = new mat_hang(*(khac.ds_hang[i]));
         }
         else {
-            ds_hang[i] = nullptr;
+            ds_hang[i] = NULL;
         }
     }
     return *this;
@@ -268,7 +269,7 @@ void hoa_don::mo_rong_danh_sach() {
     int suc_chua_moi = suc_chua * 2;
     mat_hang** ds_moi = new mat_hang * [suc_chua_moi];
     for (int i = 0; i < so_luong_hang; ++i) ds_moi[i] = ds_hang[i];
-    for (int i = so_luong_hang; i < suc_chua_moi; ++i) ds_moi[i] = nullptr;
+    for (int i = so_luong_hang; i < suc_chua_moi; ++i) ds_moi[i] = NULL;
     delete[] ds_hang;
     ds_hang = ds_moi;
     suc_chua = suc_chua_moi;
@@ -310,7 +311,7 @@ void hoa_don::nhap_hoa_don() {
 double hoa_don::tinh_cong_tien_hang() const {
     double tong = 0.0;
     for (int i = 0; i < so_luong_hang; ++i) {
-        if (ds_hang[i] != nullptr) tong += ds_hang[i]->tinh_thanh_tien();
+        if (ds_hang[i] != NULL) tong += ds_hang[i]->tinh_thanh_tien();
     }
     return tong;
 }
@@ -336,7 +337,7 @@ void hoa_don::in_hoa_don(const cua_hang& ch) const {
     cout << "------------------------------------------------------------------------------------\n";
 
     for (int i = 0; i < so_luong_hang; ++i) {
-        if (ds_hang[i] != nullptr) {
+        if (ds_hang[i] != NULL) {
             ds_hang[i]->hien_thi_dong(i + 1);
         }
     }
@@ -385,7 +386,7 @@ he_thong_hoa_don::he_thong_hoa_don() {
     suc_chua_hd = 5;
     so_hd_hien_tai = 0;
     ds_hoa_don = new hoa_don * [suc_chua_hd];
-    for (int i = 0; i < suc_chua_hd; ++i) ds_hoa_don[i] = nullptr;
+    for (int i = 0; i < suc_chua_hd; ++i) ds_hoa_don[i] = NULL;
 }
 
 he_thong_hoa_don::~he_thong_hoa_don() {
@@ -397,7 +398,7 @@ void he_thong_hoa_don::mo_rong_hd() {
     int suc_chua_moi = suc_chua_hd * 2;
     hoa_don** ds_moi = new hoa_don * [suc_chua_moi];
     for (int i = 0; i < so_hd_hien_tai; ++i) ds_moi[i] = ds_hoa_don[i];
-    for (int i = so_hd_hien_tai; i < suc_chua_moi; ++i) ds_moi[i] = nullptr;
+    for (int i = so_hd_hien_tai; i < suc_chua_moi; ++i) ds_moi[i] = NULL;
     delete[] ds_hoa_don;
     ds_hoa_don = ds_moi;
     suc_chua_hd = suc_chua_moi;
